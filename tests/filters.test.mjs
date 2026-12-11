@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {filterPokemons,formatId} from '../filters.mjs';
+import {getJSON,normalizePokemon,getPokemons} from '../poke-api.mjs';
+const data=[{id:1,name:'bulbasaur',types:['grass','poison']},{id:25,name:'pikachu',types:['electric']}];
+test('busca por nome parcial sem distinção de maiúsculas',()=>assert.deepEqual(filterPokemons(data,' PIKA '),[data[1]]));
+test('busca por número com zeros e #',()=>assert.deepEqual(filterPokemons(data,'#025'),[data[1]]));
+test('combina tipo e busca',()=>assert.deepEqual(filterPokemons(data,'bul','poison'),[data[0]]));
+test('retorna vazio se não houver correspondência',()=>assert.deepEqual(filterPokemons(data,'pikachu','grass'),[]));
+test('formata identificador',()=>assert.equal(formatId(1),'001'));
+test('trata erro HTTP',async()=>assert.rejects(getJSON('x',async()=>({ok:false,status:503})),/503/));
+const raw={id:1,name:'bulbasaur',types:[{type:{name:'grass'}}],sprites:{front_default:'fallback',other:{}},height:7,weight:69,stats:[{stat:{name:'hp'},base_stat:45}]};
+test('normaliza dados e usa imagem alternativa',()=>assert.deepEqual(normalizePokemon(raw),{id:1,name:'bulbasaur',types:['grass'],image:'fallback',height:0.7,weight:6.9,stats:[{name:'hp',value:45}]}));
+test('consome lista e detalhe usando API simulada',async()=>{const progress=[];const result=await getPokemons((n,total)=>progress.push([n,total]),async url=>({ok:true,json:async()=>url.includes('?')?{results:[{url:'detail'}]}:raw}));assert.equal(result[0].id,1);assert.deepEqual(progress,[[1,1]]);});

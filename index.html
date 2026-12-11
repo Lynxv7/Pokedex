@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokédex Explorer</title><link rel="stylesheet" href="styles.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand"><span class="ball" aria-hidden="true"></span> POKÉDEX <small> / EXPLORER</small></span><span class="edition">KANTO · 001–151</span></div></header>
+<main class="wrap">
+<section class="intro"><p class="eyebrow">ARQUIVO DE CAMPO / 01</p><h1>Explore o mundo<br>dos Pokémon<span>.</span></h1><p>Descubra os 151 Pokémon originais, seus tipos e atributos de batalha.</p></section>
+<section class="controls" aria-label="Filtros"><label>Buscar Pokémon<input id="search" type="search" placeholder="Ex.: Pikachu ou 025" disabled></label><label>Tipo<select id="type" disabled><option value="">Todos os tipos</option></select></label></section>
+<div class="results"><h2>Espécies registradas</h2><span id="count"></span></div>
+<p id="status" role="status" aria-live="polite">Carregando Pokédex…</p><button id="retry" hidden>Tentar novamente</button>
+<ul id="list" class="grid"></ul><div class="actions"><button id="more" hidden>Carregar mais Pokémon</button></div>
+</main><footer class="wrap">Projeto educacional inspirado no desafio da DIO. Dados e imagens: <a href="https://pokeapi.co/">PokéAPI</a>. Pokémon pertence aos respectivos titulares.</footer>
+<dialog id="detail"><button id="close" class="close" aria-label="Fechar detalhes">✕</button><div id="detailBody"></div></dialog>
+</body></html>
